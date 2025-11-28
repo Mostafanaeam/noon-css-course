@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>رحلة تعلم CSS | مبادرة نون</title>
+
+    <!-- أيقونة الموقع (Favicon) -->
+    <link
+      rel="icon"
+      href="https://img.icons8.com/fluency/48/00ffa3/source-code.png"
+      type="image/png"
+    />
+
+    <!-- الخطوط والأيقونات -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      /* ================= المتغيرات والألوان ================= */
+      :root {
+        --bg-dark: #0a192f;
+        --bg-card: #112240;
+        --primary: #00ffa3;
+        --text-main: #ccd6f6;
+        --text-heading: #ffffff;
+        --code-bg: #020c1b;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Cairo", sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--bg-dark);
+        color: var(--text-main);
+        line-height: 1.7;
+        overflow-x: hidden; /* لمنع السكرول العرضي في الموبايل */
+      }
+
+      /* ================= الهيدر (تم تعديله للتجاوب) ================= */
+      nav {
+        background-color: rgba(10, 25, 47, 0.95);
+        padding: 20px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid rgba(0, 255, 163, 0.1);
+        backdrop-filter: blur(10px);
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 900;
+        color: var(--primary);
+        letter-spacing: 1px;
+        text-shadow: 0 0 10px rgba(0, 255, 163, 0.3);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+      }
+
+      .nav-links a {
+        color: var(--text-heading);
+        text-decoration: none;
+        margin-right: 25px;
+        font-weight: 600;
+        transition: 0.3s;
+        position: relative;
+      }
+
+      .nav-links a:hover {
+        color: var(--primary);
+      }
+
+      /* زر القائمة للموبايل (هامبرغر) */
+      .menu-icon {
+        display: none;
+        color: var(--primary);
+        font-size: 1.8rem;
+        cursor: pointer;
+      }
+
+      /* ================= باقي التنسيقات الأصلية كما هي ================= */
+      .hero {
+        padding: 100px 20px;
+        text-align: center;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        color: var(--text-heading);
+      }
+      .hero h1 span {
+        color: var(--primary);
+      }
+      .hero p {
+        font-size: 1.3rem;
+        margin-bottom: 40px;
+        color: #8892b0;
+      }
+
+      .btn {
+        background-color: transparent;
+        color: var(--primary);
+        border: 2px solid var(--primary);
+        padding: 12px 30px;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+        font-size: 1.1rem;
+        transition: 0.3s;
+        display: inline-block;
+        cursor: pointer;
+      }
+      .btn:hover {
+        background-color: rgba(0, 255, 163, 0.1);
+        box-shadow: 0 0 20px rgba(0, 255, 163, 0.2);
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 80px auto;
+        padding: 0 20px;
+      }
+      h2.section-title {
+        font-size: 2.2rem;
+        margin-bottom: 50px;
+        display: flex;
+        align-items: center;
+        color: var(--text-heading);
+      }
+      h2.section-title::before {
+        content: "0" counter(section) ".";
+        counter-increment: section;
+        color: var(--primary);
+        margin-left: 10px;
+        font-family: monospace;
+        font-size: 1.8rem;
+      }
+      h2.section-title::after {
+        content: "";
+        display: block;
+        width: 200px;
+        height: 1px;
+        background-color: #233554;
+        margin-right: 20px;
+        flex-grow: 1;
+        max-width: 300px;
+      }
+      body {
+        counter-reset: section;
+      }
+
+      /* Syntax & Places */
+      .syntax-box {
+        background-color: var(--bg-card);
+        padding: 30px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        border-right: 4px solid var(--primary);
+      }
+      .syntax-diagram {
+        font-family: "Courier New", monospace;
+        font-size: 1.5rem;
+        text-align: center;
+        background: var(--code-bg);
+        padding: 20px;
+        border-radius: 8px;
+        color: #fff;
+        margin: 20px 0;
+        direction: ltr;
+      }
+      .syntax-diagram span {
+        display: inline-block;
+        padding: 5px;
+      }
+      .s-selector {
+        color: var(--primary);
+        border-bottom: 2px solid var(--primary);
+      }
+      .s-prop {
+        color: #64ffda;
+        border-bottom: 2px solid #64ffda;
+      }
+      .s-val {
+        color: #f77f00;
+        border-bottom: 2px solid #f77f00;
+      }
+
+      .places-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+      }
+      .place-card {
+        background-color: var(--bg-card);
+        padding: 25px;
+        border-radius: 8px;
+        transition: 0.3s;
+      }
+      .place-card:hover {
+        transform: translateY(-5px);
+      }
+      .place-card h3 {
+        color: var(--primary);
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .code-snippet {
+        background-color: var(--code-bg);
+        color: #a8b2d1;
+        padding: 15px;
+        border-radius: 5px;
+        font-family: monospace;
+        font-size: 0.9rem;
+        margin-top: 15px;
+        overflow-x: auto;
+        border: 1px solid #233554;
+        direction: ltr;
+      }
+      .tag {
+        color: #f92672;
+      }
+      .attr {
+        color: #a6e22e;
+      }
+      .val {
+        color: #e6db74;
+      }
+
+      /* Playground */
+      .playground {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        background-color: var(--bg-card);
+        padding: 20px;
+        border-radius: 15px;
+        border: 1px solid #233554;
+      }
+      .editor-col,
+      .preview-col {
+        flex: 1;
+        min-width: 300px;
+      }
+      .editor-col textarea {
+        width: 100%;
+        height: 250px;
+        background-color: var(--code-bg);
+        color: var(--primary);
+        border: 1px solid #233554;
+        padding: 20px;
+        border-radius: 8px;
+        font-family: monospace;
+        font-size: 1.1rem;
+        resize: none;
+        direction: ltr;
+      }
+      .editor-col textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+      }
+      .preview-col {
+        background-color: #fff;
+        color: #333;
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        position: relative;
+      }
+      #demo-box {
+        padding: 20px;
+        background-color: #ddd;
+        border-radius: 10px;
+        text-align: center;
+        transition: 0.3s;
+      }
+      #demo-btn {
+        padding: 10px 20px;
+        background-color: #333;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        margin-top: 10px;
+        border-radius: 5px;
+        transition: 0.3s;
+      }
+
+      /* Analogy Section */
+      .analogy-section {
+        background-color: var(--bg-card);
+        border-radius: 20px;
+        padding: 40px;
+        text-align: center;
+        border: 1px solid #233554;
+        transition: 0.5s;
+        overflow: hidden;
+      }
+      .analogy-display {
+        height: 200px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+      #avatar-icon {
+        font-size: 8rem;
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      .state-html #avatar-icon {
+        color: #555;
+        filter: grayscale(100%);
+      }
+      .state-css #avatar-icon {
+        color: var(--primary);
+        text-shadow: 0 0 20px rgba(0, 255, 163, 0.6);
+        transform: scale(1.1);
+      }
+      .state-js #avatar-icon {
+        color: #ff0055;
+        text-shadow: 0 0 30px rgba(255, 0, 85, 0.6);
+        animation: dance 1s infinite alternate;
+      }
+      @keyframes dance {
+        0% {
+          transform: translateY(0) rotate(0deg) scale(1.1);
+        }
+        50% {
+          transform: translateY(-20px) rotate(-10deg) scale(1.1);
+        }
+        100% {
+          transform: translateY(0) rotate(10deg) scale(1.1);
+        }
+      }
+      .analogy-text h3 {
+        color: var(--primary);
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+      }
+      .analogy-text p {
+        font-size: 1.2rem;
+        max-width: 700px;
+        margin: 0 auto 30px;
+        color: #a8b2d1;
+      }
+
+      /* Game Section */
+      .game-section {
+        background: linear-gradient(145deg, var(--bg-card), var(--bg-dark));
+        border: 2px solid var(--primary);
+        border-radius: 20px;
+        padding: 40px;
+        text-align: center;
+        position: relative;
+      }
+      .score-board {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--primary);
+        background: rgba(0, 0, 0, 0.3);
+        padding: 10px 20px;
+        border-radius: 50px;
+        display: inline-block;
+        margin-bottom: 20px;
+      }
+      .question-text {
+        font-size: 1.4rem;
+        margin-bottom: 20px;
+        color: #fff;
+      }
+      .visual-target {
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100px;
+        margin-bottom: 30px;
+      }
+      .options-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 15px;
+      }
+      .game-option {
+        background-color: #020c1b;
+        border: 1px solid #233554;
+        padding: 15px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-family: monospace;
+        font-size: 1.1rem;
+        color: #64ffda;
+        transition: 0.2s;
+        user-select: none;
+      }
+      .game-option:hover {
+        background-color: var(--bg-card);
+        border-color: var(--primary);
+      }
+      .game-option.correct {
+        background-color: rgba(0, 255, 163, 0.2) !important;
+        border-color: var(--primary) !important;
+        color: white;
+      }
+      .game-option.wrong {
+        background-color: rgba(255, 0, 85, 0.2) !important;
+        border-color: #ff0055 !important;
+        opacity: 0.6;
+      }
+      .game-feedback {
+        font-size: 1.2rem;
+        font-weight: bold;
+        height: 30px;
+        margin-top: 20px;
+      }
+
+      /* Selectors Section */
+      .selector-card {
+        border-top: 3px solid transparent;
+        transition: 0.3s;
+      }
+      .selector-card:hover {
+        border-top-color: var(--primary);
+        transform: translateY(-10px);
+      }
+      .card-icon {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 15px;
+      }
+      .selector-playground {
+        background-color: var(--bg-card);
+        border: 1px solid #233554;
+        border-radius: 15px;
+        padding: 30px;
+        text-align: center;
+        margin-top: 40px;
+      }
+      .characters-container {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin: 40px 0;
+      }
+      .char-item {
+        background-color: var(--bg-dark);
+        border: 2px solid #233554;
+        width: 100px;
+        height: 120px;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: all 0.4s ease;
+        opacity: 0.5;
+      }
+      .char-item i {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        color: #8892b0;
+      }
+      .char-item span {
+        font-size: 0.8rem;
+        color: #8892b0;
+        font-family: monospace;
+      }
+      .char-item.active {
+        border-color: var(--primary);
+        background-color: rgba(0, 255, 163, 0.1);
+        transform: scale(1.15);
+        opacity: 1;
+        box-shadow: 0 0 15px rgba(0, 255, 163, 0.4);
+      }
+      .char-item.active i {
+        color: var(--primary);
+      }
+      .char-item.active span {
+        color: #fff;
+        font-weight: bold;
+      }
+      .char-item.active-id {
+        border-color: #ff0055;
+        box-shadow: 0 0 15px rgba(255, 0, 85, 0.4);
+      }
+      .char-item.active-id i {
+        color: #ff0055;
+      }
+      .control-panel {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .selector-btn {
+        min-width: 180px;
+        text-align: center;
+        line-height: 1.4;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+      .selector-btn small {
+        font-family: monospace;
+        color: rgba(255, 255, 255, 0.7);
+        display: block;
+        margin-top: 5px;
+      }
+
+      /* Tips (Flip Cards) */
+      .tips-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        perspective: 1000px;
+      }
+      .flip-card {
+        background-color: transparent;
+        height: 300px;
+        cursor: pointer;
+      }
+      .flip-card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        transition: transform 0.8s;
+        transform-style: preserve-3d;
+      }
+      .flip-card.is-flipped .flip-card-inner {
+        transform: rotateY(180deg);
+      }
+      .flip-card-front,
+      .flip-card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        border-radius: 15px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        border: 1px solid #233554;
+      }
+      .flip-card-front {
+        background-color: var(--bg-card);
+        color: var(--primary);
+      }
+      .flip-card-front i {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        animation: bounce 2s infinite;
+      }
+      .flip-card-front h3 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+      }
+      .flip-card-front p {
+        font-size: 0.9rem;
+        color: #8892b0;
+        border: 1px dashed var(--primary);
+        padding: 5px 15px;
+        border-radius: 20px;
+      }
+      .flip-card-back {
+        background: linear-gradient(135deg, var(--bg-card), #0f3460);
+        color: white;
+        transform: rotateY(180deg);
+        border: 2px solid var(--primary);
+      }
+      .flip-card-back i {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 15px;
+      }
+      .flip-card-back h3 {
+        color: var(--primary);
+        margin-bottom: 15px;
+        font-size: 1.3rem;
+      }
+      .flip-card-back p {
+        font-size: 1rem;
+        line-height: 1.6;
+        color: #ccd6f6;
+      }
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-10px);
+        }
+        60% {
+          transform: translateY(-5px);
+        }
+      }
+
+      /* ================= (جديد) قسم عني About Me ================= */
+      .about-section {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        background-color: var(--bg-card);
+        padding: 40px;
+        border-radius: 15px;
+        border: 1px solid #233554;
+        gap: 30px;
+      }
+      .about-image {
+        flex: 1;
+        text-align: center;
+        min-width: 250px;
+      }
+      .about-image img {
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        border: 5px solid var(--primary);
+        object-fit: fill;
+        box-shadow: 0 0 20px rgba(0, 255, 163, 0.2);
+      }
+      .about-info {
+        flex: 2;
+        min-width: 300px;
+      }
+      .about-info h3 {
+        color: #fff;
+        font-size: 2rem;
+        margin-bottom: 5px;
+      }
+      .about-info .job-title {
+        color: var(--primary);
+        font-weight: bold;
+        display: block;
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+      }
+      .about-info p {
+        color: #a8b2d1;
+        margin-bottom: 15px;
+      }
+
+      /* ================= (جديد) فورم الفيدباك ================= */
+      .feedback-box {
+        background-color: var(--bg-card);
+        padding: 30px;
+        border-radius: 15px;
+        border: 1px solid #233554;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      .form-group label {
+        display: block;
+        color: var(--primary);
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        background-color: var(--bg-dark);
+        border: 1px solid #233554;
+        color: #fff;
+        border-radius: 5px;
+        font-size: 1rem;
+      }
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+      }
+      #feedback-status {
+        margin-top: 15px;
+        font-weight: bold;
+        text-align: center;
+        display: none;
+      }
+
+      /* ================= الفوتر ================= */
+      .site-footer {
+        background-color: #020c1b;
+        color: #8892b0;
+        padding: 70px 0 20px;
+        font-size: 0.95rem;
+        margin-top: 100px;
+        border-top: 1px solid #233554;
+      }
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+      .footer-column h4 {
+        color: var(--primary);
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+        position: relative;
+        padding-bottom: 10px;
+      }
+      .footer-column h4::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 50px;
+        height: 2px;
+        background-color: var(--primary);
+      }
+      .contact-list {
+        list-style: none;
+      }
+      .contact-list li {
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .contact-list a {
+        color: #8892b0;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+      .contact-list a:hover {
+        color: var(--primary);
+        padding-right: 5px;
+      }
+      .social-icons {
+        display: flex;
+        gap: 15px;
+      }
+      .social-icons a {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background-color: var(--bg-card);
+        color: var(--primary);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-decoration: none;
+        transition: 0.3s;
+        border: 1px solid transparent;
+        font-weight: bold;
+      }
+      .social-icons a:hover {
+        border-color: var(--primary);
+        background-color: rgba(0, 255, 163, 0.1);
+        transform: translateY(-3px);
+      }
+      .footer-bottom {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid #233554;
+        font-size: 0.9rem;
+      }
+
+      /* ================= (جديد) التجاوب (Media Queries) ================= */
+      @media (max-width: 992px) {
+        .hero h1 {
+          font-size: 3rem;
+        }
+        .about-section {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .menu-icon {
+          display: block;
+        } /* إظهار زر القائمة */
+        .nav-links {
+          position: fixed;
+          top: 70px;
+          left: 0;
+          width: 100%;
+          background-color: var(--bg-card);
+          flex-direction: column;
+          padding: 20px;
+          border-bottom: 2px solid var(--primary);
+          display: none; /* مخفي افتراضياً */
+        }
+        .nav-links.active {
+          display: flex;
+        } /* يظهر عند الضغط */
+        .nav-links a {
+          margin: 10px 0;
+          font-size: 1.2rem;
+        }
+
+        .hero h1 {
+          font-size: 2.2rem;
+        }
+        .hero p {
+          font-size: 1rem;
+        }
+
+        h2.section-title {
+          font-size: 1.8rem;
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        h2.section-title::after {
+          display: none;
+        }
+        h2.section-title::before {
+          font-size: 1.5rem;
+        }
+
+        .editor-col textarea {
+          height: 200px;
+        }
+
+        /* ضبط المعمل واللعبة في الشاشات الصغيرة */
+        .playground,
+        .game-section {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- القائمة العلوية (معدلة للتجاوب) -->
+    <nav>
+      <div class="logo"><i class="fas fa-code"></i> Code Journey</div>
+
+      <!-- زر الهامبرغر للموبايل -->
+      <div class="menu-icon" onclick="toggleMenu()">
+        <i class="fas fa-bars"></i>
+      </div>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#syntax" onclick="toggleMenu()">كتابة الكود</a>
+        <a href="#placement" onclick="toggleMenu()">أماكن الكود</a>
+        <a href="#playground" onclick="toggleMenu()">جرب بنفسك</a>
+        <a href="#tips" onclick="toggleMenu()">نصائح</a>
+        <a href="#about" onclick="toggleMenu()">عني</a>
+      </div>
+    </nav>
+
+    <!-- الهيرو -->
+    <section class="hero">
+      <h1>أهلاً بك في <span>مبادرة نون</span></h1>
+      <p>
+        النهاردة هنعرف إزاي ندي "شخصية" للموقع بتاعنا باستخدام لغة CSS. من غيرها
+        الموقع بيبقى مجرد نصوص، لكن بيها بيبقى تحفة فنية!
+      </p>
+      <a href="#playground" class="btn"
+        >جرب الكود فوراً <i class="fas fa-terminal"></i
+      ></a>
+    </section>
+
+    <!-- 1. قسم جسم الإنسان (The Analogy) -->
+    <div class="container" id="analogy">
+      <h2 class="section-title">إيه الفرق بين HTML و CSS و JS؟</h2>
+      <div class="analogy-section state-html" id="humanContainer">
+        <div class="analogy-display">
+          <i id="avatar-icon" class="fas fa-skull"></i>
+        </div>
+        <div class="analogy-text">
+          <h3 id="analogyTitle">HTML: الهيكل العظمي ☠️</h3>
+          <p id="analogyDesc">
+            ده الأساس اللي بيبني الموقع. زي الهيكل العظمي بالظبط، هو اللي شايل
+            الجسم، بس شكله يخوف، ملوش لون، وميقدرش يتحرك ولا يتفاعل. مجرد عضم!
+          </p>
+        </div>
+        <button class="btn" onclick="nextEvolution()" id="evolveBtn">
+          اضغط عشان تكسي الجسم (CSS)
+        </button>
+      </div>
+    </div>
+
+    <!-- قسم: كيف أكتب CSS -->
+    <div class="container" id="syntax">
+      <h2 class="section-title">إزاي أكتب كود CSS؟ (Syntax)</h2>
+      <div class="syntax-box">
+        <h3>تكوين الجملة في CSS عاملة زي اللغة الإنجليزية بالظبط:</h3>
+        <p style="margin-bottom: 15px">
+          إحنا بنكلم المتصفح ونقوله: "يا متصفح، هات
+          <strong>العنصر الفلاني</strong>، وغير <strong>الخاصية بتاعته</strong>،
+          وخلي قيمتها <strong>كذا</strong>".
+        </p>
+        <div class="syntax-diagram">
+          <span class="s-selector">h1</span> { <br />
+          &nbsp;&nbsp;<span class="s-prop">color</span>:
+          <span class="s-val">red</span>;<br />
+          }
+        </div>
+        <ul>
+          <li><strong>Selector:</strong> العنصر اللي عايز تلوّنه.</li>
+          <li><strong>Property:</strong> عايز تغير إيه؟</li>
+          <li><strong>Value:</strong> القيمة الجديدة.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- قسم: أماكن كتابة CSS -->
+    <div class="container" id="placement">
+      <h2 class="section-title">أكتب الكود فين؟ (3 أماكن)</h2>
+      <p style="margin-bottom: 20px">عشان المتصفح يفهم إن ده CSS مش HTML:</p>
+      <div class="places-grid">
+        <div class="place-card">
+          <h3><i class="fas fa-file-code"></i> 1. External CSS</h3>
+          <p>ملف خارجي .css (الأفضل).</p>
+          <div class="code-snippet">&lt;link rel="stylesheet" ...&gt;</div>
+        </div>
+        <div class="place-card">
+          <h3><i class="fas fa-code"></i> 2. Internal CSS</h3>
+          <p>جوه وسم &lt;style&gt; في الصفحة.</p>
+          <div class="code-snippet">&lt;style&gt;...&lt;/style&gt;</div>
+        </div>
+        <div class="place-card">
+          <h3><i class="fas fa-bars"></i> 3. Inline CSS</h3>
+          <p>جوه العنصر نفسه (للطوارئ).</p>
+          <div class="code-snippet">style="..."</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- قسم المحددات (Selectors) -->
+    <div class="container" id="selectors">
+      <h2 class="section-title">إزاي أنادي على عنصر معين؟ (Selectors)</h2>
+      <div class="selector-playground">
+        <h3>لعبة: جرب تنادي عليهم! 📢</h3>
+        <div class="characters-container">
+          <div class="char-item" id="char1">
+            <i class="fas fa-user"></i><span>&lt;div&gt;</span>
+          </div>
+          <div class="char-item target-class" id="char2">
+            <i class="fas fa-user-graduate"></i><span>.hero</span>
+          </div>
+          <div class="char-item" id="char3">
+            <i class="fas fa-user"></i><span>&lt;div&gt;</span>
+          </div>
+          <div class="char-item target-id" id="char4">
+            <i class="fas fa-user-astronaut"></i><span>#king</span>
+          </div>
+          <div class="char-item target-class" id="char5">
+            <i class="fas fa-user-graduate"></i><span>.hero</span>
+          </div>
+        </div>
+        <div class="control-panel">
+          <button class="btn selector-btn" onclick="highlight('tag')">
+            نادي بالاسم (div)
+          </button>
+          <button class="btn selector-btn" onclick="highlight('class')">
+            نادي بالكلاس (.hero)
+          </button>
+          <button class="btn selector-btn" onclick="highlight('id')">
+            نادي بالآي دي (#king)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- قسم: جرب بنفسك (المعمل) -->
+    <div class="container" id="playground">
+      <h2 class="section-title">المعمل السحري: شوف الكود بيعمل إيه! 🧪</h2>
+      <div class="playground">
+        <div class="editor-col">
+          <textarea
+            id="cssInput"
+            placeholder="اكتب كود CSS هنا...&#10;#demo-btn {&#10;  background-color: #00ffa3;&#10;  color: black;&#10;}"
+          ></textarea>
+        </div>
+        <div class="preview-col">
+          <div id="demo-box">
+            <h3>صندوق تجربة</h3>
+            <p>غير لوني وشكلي!</p>
+          </div>
+          <button id="demo-btn">أنا زرار.. جملني!</button>
+          <style id="dynamicStyles"></style>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. قسم اللعبة (The Game) -->
+    <div class="container" id="game">
+      <h2 class="section-title">لعبة: قناص الكود 🎯</h2>
+      <div class="game-section">
+        <div class="game-header">
+          <div class="score-board">النتيجة: <span id="score">0</span> / 3</div>
+        </div>
+        <div id="game-ui">
+          <h3 id="question-text" class="question-text">جاري تحميل السؤال...</h3>
+          <div class="visual-target"></div>
+          <div class="options-grid" id="options-container"></div>
+          <div id="feedback" class="game-feedback"></div>
+          <button
+            id="next-q-btn"
+            class="btn"
+            style="margin-top: 20px; display: none"
+            onclick="loadNextQuestion()"
+          >
+            السؤال التالي
+          </button>
+        </div>
+        <div id="game-over" style="display: none">
+          <i
+            class="fas fa-trophy"
+            style="font-size: 4rem; color: #ffd700; margin-bottom: 20px"
+          ></i>
+          <h3
+            style="color: var(--primary); font-size: 2rem; margin-bottom: 10px"
+          >
+            عاش يا وحش! 🎉
+          </h3>
+          <button class="btn" onclick="resetGame()" style="margin-top: 20px">
+            العب تاني 🔄
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- قسم نصائح المذاكرة (Flip Cards) -->
+    <div class="container" id="tips">
+      <h2 class="section-title">نصائح سرية للمحترفين 🕵️‍♂️</h2>
+      <div class="tips-grid">
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <i class="fas fa-hand-pointer"></i>
+              <h3>النصيحة #1</h3>
+              <p>اضغط للكشف</p>
+            </div>
+            <div class="flip-card-back">
+              <i class="fas fa-keyboard"></i>
+              <h3>طبق بإيدك!</h3>
+              <p>البرمجة مش فيلم سينما. لازم تكتب الكود بنفسك.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <i class="fas fa-flask"></i>
+              <h3>النصيحة #2</h3>
+              <p>اضغط للكشف</p>
+            </div>
+            <div class="flip-card-back">
+              <i class="fas fa-random"></i>
+              <h3>العب في الكود</h3>
+              <p>متخفش تبوظ حاجة. غير الأرقام والألوان.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <i class="fas fa-search"></i>
+              <h3>النصيحة #3</h3>
+              <p>اضغط للكشف</p>
+            </div>
+            <div class="flip-card-back">
+              <i class="fab fa-google"></i>
+              <h3>صاحب جوجل</h3>
+              <p>المبرمج الشاطر هو اللي بيعرف يبحث عن المعلومة.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <i class="fas fa-pencil-alt"></i>
+              <h3>النصيحة #4</h3>
+              <p>اضغط للكشف</p>
+            </div>
+            <div class="flip-card-back">
+              <i class="fas fa-sticky-note"></i>
+              <h3>سجل ملاحظاتك</h3>
+              <p>اكتب الأكواد الجديدة عشان ترجعلها.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= (جديد) قسم عني About ================= -->
+    <div class="container" id="about">
+      <h2 class="section-title">من أنا؟ 👨‍💻</h2>
+      <div class="about-section">
+        <div class="about-image">
+          <!-- صورة افتراضية (استبدلها بصورتك الحقيقية) -->
+          <img
+            src="myself.svg"
+            alt="Mostafa Abd El-naeam"
+            style=""
+          />
+        </div>
+        <div class="about-info">
+          <h3>Mostafa Abd El-naeam</h3>
+          <span class="job-title"
+            >MEAN Stack Developer | Technical Instructor | Startup Founder</span
+          >
+          <p>
+            مطور ويب متخصص في بناء تطبيقات الـ Front-End باستخدام Angular، مع
+            توسّع تدريجي في الـ Back-End وتقنيات الأتمتة. مؤسس Code Journey، وهي
+            مبادرة تعليمية تقدّم تدريبًا عمليًا في البرمجة وتطوير المهارات
+            الرقمية.
+          </p>
+          <p>
+            أقود فرق تقنية وتعليمية، وأمتلك خبرة في التدريب، التوجيه، وبناء
+            المناهج. شغلي دايمًا مبني على التنظيم، التفكير الاستراتيجي، والنتائج
+            القابلة للقياس. اشتغلت في مبادرات وجمعيات جامعية وتقنية، وقدمت برامج
+            تطوير للطلاب والمجتمعات.
+          </p>
+          <p>
+            أركز حاليًا على تطوير مهارتي كمبرمج، تحسين أنظمة العمل لدي، وبناء
+            مسار مهني قوي في التعليم التقني وبناء المنتجات.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= (جديد) فورم الفيدباك ================= -->
+    <div class="container">
+      <h2 class="section-title">رأيك يهمنا 💬</h2>
+      <div class="feedback-box">
+        <form id="telegramForm" onsubmit="sendMessage(event)">
+          <div class="form-group">
+            <label>الاسم:</label>
+            <input type="text" id="name" placeholder="اكتب اسمك هنا" required />
+          </div>
+          <div class="form-group">
+            <label>الرسالة:</label>
+            <textarea
+              id="message"
+              rows="4"
+              placeholder="اكتب رأيك أو سؤالك..."
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="btn" style="width: 100%">
+            إرسال <i class="fas fa-paper-plane"></i>
+          </button>
+          <p id="feedback-status"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- الفوتر الخاص بك -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column about-column">
+            <h4><i class="fas fa-rocket"></i> عن Code Journey</h4>
+            <p>
+              مبادرة تعليمية أسسها مصطفى عبد النعيم لتمكين الشباب من دخول عالم
+              البرمجة بخطوات عملية.
+            </p>
+          </div>
+          <div class="footer-column contact-column">
+            <h4><i class="fas fa-envelope"></i> تواصل معي شخصيًا</h4>
+            <ul class="contact-list">
+              <li>
+                <i class="fab fa-whatsapp"></i
+                ><a href="https://wa.me/201114938410" target="_blank">واتساب</a>
+              </li>
+              <li>
+                <i class="fas fa-at"></i
+                ><a href="mailto:mnaeam10@gmail.com">mnaeam10@gmail.com</a>
+              </li>
+              <li>
+                <i class="fas fa-globe"></i
+                ><a href="https://mostafa-naeam.vercel.app/" target="_blank"
+                  >الموقع الرسمي</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="footer-column follow-column">
+            <h4><i class="fas fa-share-alt"></i> تابعنا</h4>
+            <div class="social-icons">
+              <a
+                href="https://www.linkedin.com/in/mostafanaeam/"
+                target="_blank"
+                ><i class="fab fa-linkedin"></i
+              ></a>
+              <a href="https://github.com/Mostafanaeam" target="_blank"
+                ><i class="fab fa-github"></i
+              ></a>
+              <a
+                href="https://www.linkedin.com/company/code-journey25/"
+                target="_blank"
+                ><i class="fab fa-linkedin-in"></i><span>CJ</span></a
+              >
+              <a href="https://wa.me/201555303227" target="_blank"
+                ><i class="fab fa-whatsapp"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2025 Code Journey | تم التطوير بحب ❤️ بواسطة مصطفى عبد
+            النعيم.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- كود الجافاسكريبت -->
+    <script>
+      // 1. (جديد) التجاوب: قائمة الموبايل
+      function toggleMenu() {
+        const nav = document.getElementById("navLinks");
+        nav.classList.toggle("active");
+      }
+
+      // 2. (جديد) إرسال الفيدباك إلى تيليجرام
+      function sendMessage(event) {
+        event.preventDefault();
+        const name = document.getElementById("name").value;
+        const msg = document.getElementById("message").value;
+        const status = document.getElementById("feedback-status");
+
+        // 🔴 هام: استبدل القيم التالية ببيانات البوت الخاص بك
+        const token = "8286520958:AAGWvKfk2PRE4xsKH8PVgpsPJd3WqWXWXcE";
+        const chat_id = "5495382960";
+
+        const text = `📩 رسالة جديدة من الموقع:\n👤 الاسم: ${name}\n📝 الرسالة: ${msg}`;
+        const url = `https://api.telegram.org/bot${token}/sendMessage?chat_id=${chat_id}&text=${encodeURIComponent(
+          text
+        )}`;
+
+        status.style.display = "block";
+        status.innerText = "جاري الإرسال...";
+        status.style.color = "orange";
+
+        fetch(url)
+          .then((res) => {
+            if (res.ok) {
+              status.innerText = "تم الإرسال بنجاح! شكراً لك ❤️";
+              status.style.color = "#00ffa3";
+              document.getElementById("telegramForm").reset();
+            } else {
+              status.innerText = "حدث خطأ في الإرسال!";
+              status.style.color = "red";
+            }
+          })
+          .catch((err) => {
+            status.innerText = "تأكد من الانترنت أو إعدادات البوت";
+            status.style.color = "red";
+          });
+      }
+
+      // --- باقي الأكواد الأصلية ---
+      function flipCard(card) {
+        card.classList.toggle("is-flipped");
+      }
+
+      const cssInput = document.getElementById("cssInput");
+      const dynamicStyles = document.getElementById("dynamicStyles");
+      cssInput.addEventListener("input", function () {
+        dynamicStyles.textContent = this.value;
+      });
+
+      let evolutionStep = 0;
+      const container = document.getElementById("humanContainer");
+      const icon = document.getElementById("avatar-icon");
+      const title = document.getElementById("analogyTitle");
+      const desc = document.getElementById("analogyDesc");
+      const btn = document.getElementById("evolveBtn");
+
+      function nextEvolution() {
+        evolutionStep++;
+        if (evolutionStep === 1) {
+          container.classList.remove("state-html");
+          container.classList.add("state-css");
+          icon.className = "fas fa-user-astronaut";
+          title.innerText = "CSS: اللبس والمظهر 😎";
+          desc.innerText =
+            "هنا السحر بيحصل! كسينا الهيكل باللحم، لبسناه لبس شيك، وحطينا ألوان.";
+          btn.innerText = "اضغط عشان تدب فيه الروح (JS)";
+          title.style.color = "var(--primary)";
+        } else if (evolutionStep === 2) {
+          container.classList.remove("state-css");
+          container.classList.add("state-js");
+          title.innerText = "JavaScript: الروح والحركة ⚡";
+          desc.innerText =
+            "أخيراً! الجسم فتح عينيه، بدأ يتحرك، يرقص، ويتفاعل مع الناس.";
+          btn.innerText = "إعادة التجربة 🔄";
+          title.style.color = "#ff0055";
+        } else {
+          evolutionStep = 0;
+          container.classList.remove("state-js");
+          container.classList.add("state-html");
+          icon.className = "fas fa-skull";
+          title.innerText = "HTML: الهيكل العظمي ☠️";
+          desc.innerText =
+            "ده الأساس اللي بيبني الموقع. زي الهيكل العظمي بالظبط.";
+          btn.innerText = "اضغط عشان تكسي الجسم (CSS)";
+          title.style.color = "var(--primary)";
+        }
+      }
+
+      const questions = [
+        {
+          text: "عايزين نخلي خلفية الزرار ده لونها أزرق؟",
+          targetHtml:
+            '<button style="background:blue; color:white; padding:10px 25px; border:none; border-radius:5px;">Click Me</button>',
+          options: [
+            { code: "color: blue;", correct: false },
+            { code: "background-color: blue;", correct: true },
+            { code: "border: blue;", correct: false },
+          ],
+        },
+        {
+          text: "إيه الكود اللي يخلي العنوان ده كبير (50px)؟",
+          targetHtml:
+            '<h2 style="font-size:50px; color:black;">Code Journey</h2>',
+          options: [
+            { code: "font-size: 50px;", correct: true },
+            { code: "font-style: 50px;", correct: false },
+            { code: "text-size: 50px;", correct: false },
+          ],
+        },
+        {
+          text: "عايزين نجيب الكلام ده في نص الصفحة؟",
+          targetHtml:
+            '<div style="width:100%; text-align:center; color:black;">مرحبا بكم</div>',
+          options: [
+            { code: "float: center;", correct: false },
+            { code: "text-align: center;", correct: true },
+            { code: "margin: center;", correct: false },
+          ],
+        },
+      ];
+
+      let currentQIndex = 0;
+      let score = 0;
+      const gameUI = document.getElementById("game-ui");
+      const gameOverDiv = document.getElementById("game-over");
+      const qText = document.getElementById("question-text");
+      const targetDiv = document.querySelector(".visual-target");
+      const optionsCont = document.getElementById("options-container");
+      const nextBtn = document.getElementById("next-q-btn");
+      const feedback = document.getElementById("feedback");
+      const scoreSpan = document.getElementById("score");
+
+      function loadQuestion() {
+        const q = questions[currentQIndex];
+        qText.innerText = q.text;
+        targetDiv.innerHTML = q.targetHtml;
+        feedback.innerText = "";
+        nextBtn.style.display = "none";
+        optionsCont.innerHTML = "";
+        q.options.forEach((opt) => {
+          const div = document.createElement("div");
+          div.className = "game-option";
+          div.innerText = opt.code;
+          div.onclick = () => checkAnswer(div, opt.correct);
+          optionsCont.appendChild(div);
+        });
+      }
+
+      function checkAnswer(element, isCorrect) {
+        if (nextBtn.style.display === "inline-block") return;
+        if (isCorrect) {
+          element.classList.add("correct");
+          feedback.innerText = "إجابة صحيحة! عاش يا وحش 👏";
+          feedback.style.color = "#00ffa3";
+          score++;
+          scoreSpan.innerText = score;
+        } else {
+          element.classList.add("wrong");
+          feedback.innerText = "ركز شوية.. حاول تاني في السؤال الجاي! 🤔";
+          feedback.style.color = "#ff0055";
+        }
+        nextBtn.style.display = "inline-block";
+      }
+
+      function loadNextQuestion() {
+        currentQIndex++;
+        if (currentQIndex < questions.length) {
+          loadQuestion();
+        } else {
+          gameUI.style.display = "none";
+          gameOverDiv.style.display = "block";
+        }
+      }
+
+      function resetGame() {
+        currentQIndex = 0;
+        score = 0;
+        scoreSpan.innerText = "0";
+        gameUI.style.display = "block";
+        gameOverDiv.style.display = "none";
+        loadQuestion();
+      }
+      loadQuestion();
+
+      function highlight(type) {
+        const allChars = document.querySelectorAll(".char-item");
+        allChars.forEach((char) => {
+          char.classList.remove("active");
+          char.classList.remove("active-id");
+        });
+        if (type === "tag") {
+          allChars.forEach((char) => char.classList.add("active"));
+        } else if (type === "class") {
+          const classChars = document.querySelectorAll(".target-class");
+          classChars.forEach((char) => char.classList.add("active"));
+        } else if (type === "id") {
+          const idChar = document.querySelector(".target-id");
+          idChar.classList.add("active");
+          idChar.classList.add("active-id");
+        }
+      }
+    </script>
+  </body>
+</html>
